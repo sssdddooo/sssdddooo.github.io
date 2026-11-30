@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Здоровье">
+<title>Здоровье</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Дизайн-система: Premium Minimalism */
+:root{--bg:#fff;--soft:#f7f7f8;--card:#fff;--ink:#111;--mute:#777;--faint:#a0a0a0;--line:#eaeaea;--div:#f0f0f0;--acc:#222;--pill:#222;--pillink:#fff;--water:#cfcfd3;
+--r-s:8px;--r-m:12px;--r-l:16px;--r-xl:20px;--t:.2s cubic-bezier(.2,.7,.2,1);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f10;--soft:#1a1a1c;--card:#141415;--ink:#f2f2f3;--mute:#9a9aa0;--faint:#6e6e74;--line:#26262a;--div:#1e1e21;--acc:#f2f2f3;--pill:#f2f2f3;--pillink:#0f0f10;--water:#4a4a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f10;--soft:#1a1a1c;--card:#141415;--ink:#f2f2f3;--mute:#9a9aa0;--faint:#6e6e74;--line:#26262a;--div:#1e1e21;--acc:#f2f2f3;--pill:#f2f2f3;--pillink:#0f0f10;--water:#4a4a52;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;font-weight:400;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--div)}
+nav div{display:flex;gap:2px;max-width:960px;margin:0 auto;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+nav div::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:48px;padding:0 14px;border:0;background:none;color:var(--mute);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:color var(--t),box-shadow var(--t)}
+nav button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+main{max-width:560px;margin:0 auto;padding:24px 16px 48px}
+section{display:none}
+section.on{display:flex;flex-direction:column;gap:12px;animation:fin .2s ease}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:20px}
+.hero{border-radius:var(--r-xl);padding:24px}
+.lbl{font-size:13px;color:var(--mute);margin:0 0 6px}
+.card>.lbl:first-child{font-size:15px;font-weight:500;color:var(--ink);margin:0 0 14px}
+.sub{color:var(--mute);font-size:13px;margin:10px 0 0}
+.empty{color:var(--faint);font-size:14px;margin:0}
+.big{font-size:44px;line-height:1.1;font-weight:500;letter-spacing:-.03em}
+.big small{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0;margin-left:6px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;padding-top:16px;border-top:1px solid var(--div);text-align:left}
+.stats>div{padding:0 12px}.stats>div:first-child{padding-left:0}.stats>div+div{border-left:1px solid var(--div)}
+.stats .lbl{font-size:12px;margin:0 0 2px}.stats b{font-size:16px;font-weight:500}
+.btn{width:100%;min-height:48px;padding:0 24px;background:var(--pill);color:var(--pillink);border:0;border-radius:var(--r-m);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:opacity var(--t),transform var(--t)}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:not-allowed}
+@media (hover:hover){.btn:hover{opacity:.88}nav button:hover{color:var(--ink)}.x:hover{color:#c0392b}}
+.x{flex:none;width:40px;height:40px;border:0;background:none;color:var(--faint);font-size:20px;line-height:1;border-radius:var(--r-s);cursor:pointer;transition:color var(--t)}
+input[type=number],input[type=text],select{width:100%;min-height:48px;padding:0 14px;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-m);font:inherit;font-size:16px;transition:border-color var(--t),box-shadow var(--t)}
+select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23a0a0a0' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+input:focus,select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 10%,transparent)}
+input::placeholder{color:var(--faint)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:8px 0 4px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--ink);border:4px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--card)}
+.scale{display:flex;justify-content:space-between;color:var(--faint);font-size:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g2 .lbl{font-size:12px;margin:0 0 6px}
+.bar{height:6px;background:var(--div);border-radius:3px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:3px;transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.log{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--div);font-size:15px}
+.log>span:first-child{flex:1}
+.bottle{display:flex;align-items:center;gap:20px}.bottle svg{width:96px;flex:none}
+.goal{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--div);color:var(--mute);font-size:14px}
+.goal input{width:112px;min-height:40px;font-size:15px}
+details{margin-top:16px;border-top:1px solid var(--div);padding-top:12px}
+summary{cursor:pointer;font-size:15px;font-weight:500;min-height:32px}
+.glass svg line{stroke:var(--div)}.glass svg polyline{stroke:var(--ink)}
+.glass svg circle{fill:var(--ink);stroke:none}.glass svg circle:last-of-type{stroke:var(--line);stroke-width:7px}
+.glass svg text{fill:var(--faint)}
+@media (min-width:900px){main{max-width:960px;padding-top:32px}section.on{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}section.on>h1{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div>
+  <button class="on" data-t="water">Вода</button>
+  <button data-t="weight">Вес</button>
+  <button data-t="food">Еда</button>
+  <button data-t="sleep">Сон</button>
+  <button data-t="steps">Шаги</button>
+  <button data-t="meas">Замеры</button>
+  <button data-t="work">Тренировки</button>
+  <button data-t="rep">Неделя</button>
+  <button data-t="bk">Копия</button>
+  
+</div></nav>
+<main>
+<section id="water" class="on">
+  <h1>Вода</h1>
+  <div class="card hero">
+    <div class="bottle">
+      <svg viewBox="0 0 120 240" aria-hidden="true">
+        <defs><clipPath id="cp"><rect x="20" y="50" width="80" height="180" rx="24"/></clipPath></defs>
+        <rect x="20" y="50" width="80" height="180" rx="24" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
+        <rect x="42" y="22" width="36" height="32" rx="6" fill="none" stroke="var(--mute)" stroke-width="1.5"/>
+        <rect x="38" y="6" width="44" height="16" rx="5" fill="var(--pill)"/>
+        <rect id="fill" x="20" width="80" clip-path="url(#cp)" fill="var(--water)" opacity=".85"/>
+        <text id="pct" x="60" y="146" text-anchor="middle" font-size="22" font-weight="300" fill="var(--ink)">0%</text>
+      </svg>
+      <div>
+        <p class="lbl">Выпито сегодня</p>
+        <div class="big" id="total">0<small>мл</small></div>
+        <p class="lbl" style="margin-top:10px">из <span id="goalTxt">2250</span> мл</p>
+      </div>
+    </div>
+    <div class="stats"><div><p class="lbl">Осталось</p><b id="s1">0</b></div><div><p class="lbl">Приёмов</p><b id="s2">0</b></div><div><p class="lbl">Последний</p><b id="s3">—</b></div></div>
+    <div class="goal">Норма в день, мл <input type="number" id="goal" inputmode="numeric" min="500" max="6000" step="50"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Сколько добавить</p>
+    <div class="big" id="amt">300<small>мл</small></div>
+    <input type="range" id="slider" min="100" max="1000" step="50" value="300" aria-label="Количество воды в миллилитрах">
+    <div class="scale"><span>100 мл</span><span>500 мл</span><span>1 л</span></div>
+    <button class="btn" id="addWater" style="margin-top:18px">Сохранить</button>
+  </div>
+  <div class="card">
+    <p class="lbl">Сегодня</p>
+    <div id="wlog"></div>
+  </div>
+</section>
+
+<section id="weight">
+  <h1>Вес</h1>
+  <div class="card hero">
+    <p class="lbl">Последний вес</p>
+    <div class="big" id="wNow">—<small>кг</small></div>
+    <p class="lbl" style="margin-top:12px" id="wDiff">Запишите первое взвешивание</p>
+    <div class="stats"><div><p class="lbl">Минимум</p><b id="s4">—</b></div><div><p class="lbl">Максимум</p><b id="s5">—</b></div><div><p class="lbl">Записей</p><b id="s6">0</b></div></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Вес сегодня, кг</p>
+    <div class="row"><input type="number" id="wIn" inputmode="decimal" step="0.1" min="20" max="400" placeholder="например, 72.5"></div>
+    <button class="btn" id="saveW" style="margin-top:14px">Сохранить</button>
+  </div>
+  <div class="card glass">
+    <p class="lbl">Последние 30 дней</p>
+    <div id="chart"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Записи</p>
+    <div id="wlist"></div>
+  </div>
+</section>
+
+<section id="food">
+  <h1>Еда</h1>
+  <div class="card hero">
+    <p class="lbl">Калории сегодня</p>
+    <div class="big" id="fK">0<small>ккал</small></div>
+    <div class="stats"><div><p class="lbl">Съедено</p><b id="fE">0</b></div><div><p class="lbl">Сожжено</p><b id="fB">0</b></div><div><p class="lbl">Осталось</p><b id="fL">0</b></div></div>
+    <div id="macros" style="margin-top:22px"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Добавить в дневник</p>
+    <select id="fSel"></select>
+    <input type="number" id="fAmt" inputmode="decimal" placeholder="Граммы" style="margin-top:10px">
+    <button class="btn" id="fAdd" style="margin-top:12px">Добавить</button>
+    <div id="flog" style="margin-top:14px"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Сожжённые калории</p>
+    <div class="g2"><input type="text" id="bN" placeholder="Что делали"><input type="number" id="bK" inputmode="numeric" placeholder="ккал"></div>
+    <button class="btn" id="bAdd" style="margin-top:12px">Добавить</button>
+    <div id="blog" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Мои продукты и блюда</p>
+    <input type="text" id="pN" placeholder="Название">
+    <select id="pT" style="margin-top:10px"><option value="g">Продукт: значения на 100 г</option><option value="p">Блюдо: значения на 1 порцию</option></select>
+    <div class="g2" style="margin-top:10px"><div><p class="lbl">Ккал</p><input type="number" id="pK" inputmode="decimal"></div><div><p class="lbl">Белки, г</p><input type="number" id="pP" inputmode="decimal"></div><div><p class="lbl">Жиры, г</p><input type="number" id="pF" inputmode="decimal"></div><div><p class="lbl">Углеводы, г</p><input type="number" id="pC" inputmode="decimal"></div></div>
+    <button class="btn" id="pAdd" style="margin-top:12px">Сохранить</button>
+    <div id="plist" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Моя норма в день</p>
+    <div class="g2"><div><p class="lbl">Ккал</p><input type="number" id="nK" inputmode="numeric"></div><div><p class="lbl">Белки, г</p><input type="number" id="nP" inputmode="numeric"></div><div><p class="lbl">Жиры, г</p><input type="number" id="nF" inputmode="numeric"></div><div><p class="lbl">Углеводы, г</p><input type="number" id="nC" inputmode="numeric"></div></div>
+    <button class="btn" id="nSave" style="margin-top:12px">Сохранить норму</button>
+    <details><summary>Рассчитать норму за меня</summary>
+      <div class="g2" style="margin-top:10px"><div><p class="lbl">Пол</p><select id="cS"><option value="m">Мужской</option><option value="f">Женский</option></select></div><div><p class="lbl">Возраст</p><input type="number" id="cA" inputmode="numeric"></div><div><p class="lbl">Рост, см</p><input type="number" id="cH" inputmode="numeric"></div><div><p class="lbl">Вес, кг</p><input type="number" id="cW" inputmode="decimal"></div></div>
+      <p class="lbl" style="margin-top:10px">Активность</p>
+      <select id="cAct"><option value="1.2">Сидячий образ жизни</option><option value="1.375">Тренировки 1–3 раза в неделю</option><option value="1.55">Тренировки 3–5 раз в неделю</option><option value="1.725">Тренировки почти каждый день</option></select>
+      <p class="lbl" style="margin-top:10px">Цель</p>
+      <select id="cG"><option value="0.85">Снизить вес</option><option value="1">Держать вес</option><option value="1.1">Набрать вес</option></select>
+      <button class="btn" id="nCalc" style="margin-top:12px">Рассчитать</button>
+      <p class="sub" id="cMsg"></p>
+    </details>
+  </div>
+</section>
+
+<section id="sleep">
+  <h1>Сон</h1>
+  <div class="card hero">
+    <p class="lbl">Последняя запись</p>
+    <div class="big" id="slNow" style="font-size:44px">—</div>
+    <p class="lbl" style="margin-top:12px" id="slDate">Запишите первую ночь</p>
+    <div class="stats"><div><p class="lbl">Среднее, 7 дн.</p><b id="sl1">—</b></div><div><p class="lbl">Минимум</p><b id="sl2">—</b></div><div><p class="lbl">Записей</p><b id="sl3">0</b></div></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Сколько спали этой ночью</p>
+    <div class="g2"><div><p class="lbl">Часы</p><input type="number" id="slH" inputmode="numeric" min="0" max="24"></div><div><p class="lbl">Минуты</p><input type="number" id="slM" inputmode="numeric" min="0" max="59"></div></div>
+    <button class="btn" id="slSave" style="margin-top:14px">Сохранить</button>
+  </div>
+  <div class="card glass"><p class="lbl">Последние 30 дней, ч</p><div id="slChart"></div></div>
+  <div class="card"><p class="lbl">Записи</p><div id="slList"></div></div>
+</section>
+
+<section id="steps">
+  <h1>Шаги</h1>
+  <div class="card hero">
+    <p class="lbl">Шаги сегодня</p>
+    <div class="big" id="stNow">0<small>шагов</small></div>
+    <div class="bar" style="margin-top:14px"><i id="stBar" style="width:0"></i></div>
+    <div class="stats"><div><p class="lbl">Среднее, 7 дн.</p><b id="st1">—</b></div><div><p class="lbl">Лучший день</p><b id="st2">—</b></div><div><p class="lbl">Записей</p><b id="st3">0</b></div></div>
+    <div class="goal">Цель в день, шагов <input type="number" id="stG" inputmode="numeric" min="1000" max="100000" step="500"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Сколько шагов сегодня</p>
+    <input type="number" id="stIn" inputmode="numeric" placeholder="например, 8500">
+    <button class="btn" id="stSave" style="margin-top:14px">Сохранить</button>
+    <p class="sub" style="margin-bottom:0">Веб-приложение не может читать Apple Здоровье. Посмотрите число в приложении «Здоровье» и введите здесь.</p>
+  </div>
+  <div class="card glass"><p class="lbl">Последние 30 дней</p><div id="stChart"></div></div>
+</section>
+
+<section id="meas">
+  <h1>Замеры</h1>
+  <div class="card">
+    <p class="lbl">Замеры сегодня, см</p>
+    <div class="g2" id="mForm"></div>
+    <button class="btn" id="mSave" style="margin-top:14px">Сохранить</button>
+  </div>
+  <div class="card hero"><p class="lbl">Динамика</p><div id="mDyn"></div></div>
+  <div class="card"><p class="lbl">Записи</p><div id="mList"></div></div>
+</section>
+
+<section id="work">
+  <h1>Тренировки</h1>
+  <div class="card hero">
+    <p class="lbl">За 7 дней</p>
+    <div class="big" id="wkN">0<small>из 3</small></div>
+    <div class="bar" style="margin-top:14px"><i id="wkBar" style="width:0"></i></div>
+    <div class="stats"><div><p class="lbl">Минут</p><b id="wk1">0</b></div><div><p class="lbl">Ккал</p><b id="wk2">0</b></div><div><p class="lbl">Сегодня</p><b id="wk3">0</b></div></div>
+    <div class="goal">Цель, тренировок в неделю <input type="number" id="wkG" inputmode="numeric" min="1" max="21"></div>
+  </div>
+  <div class="card">
+    <p class="lbl">Новая тренировка</p>
+    <select id="wT"><option>Силовая</option><option>Кардио</option><option>Бег</option><option>Ходьба</option><option>Велосипед</option><option>Плавание</option><option>Йога</option><option>Другое</option></select>
+    <div class="g2" style="margin-top:10px"><div><p class="lbl">Минуты</p><input type="number" id="wM" inputmode="numeric"></div><div><p class="lbl">Сожжено, ккал</p><input type="number" id="wK" inputmode="numeric"></div></div>
+    <input type="text" id="wNote" placeholder="Заметка: упражнения, вес, дистанция" style="margin-top:10px">
+    <button class="btn" id="wAdd" style="margin-top:14px">Сохранить</button>
+    <p class="sub" style="margin-bottom:0">Сожжённые калории автоматически учтутся в балансе на вкладке «Еда».</p>
+  </div>
+  <div class="card"><p class="lbl">Записи</p><div id="wkList"></div></div>
+</section>
+
+<section id="rep">
+  <h1>Неделя</h1>
+  <div class="card hero"><p class="lbl">Питание и вода</p><p class="sub" id="repR"></p><div id="repA"></div></div>
+  <div class="card"><p class="lbl">Активность и тело</p><div id="repB" style="margin-top:14px"></div></div>
+</section>
+
+<section id="bk">
+  <h1>Копия данных</h1>
+  <div class="card hero">
+    <p class="lbl">Сохранить копию</p>
+    <p class="sub" style="font-size:15px">Файл со всеми записями. Сохраните его в «Файлы» или iCloud. Если данные в Safari пропадут, их можно вернуть из копии.</p>
+    <button class="btn" id="bkSave">Сохранить копию</button>
+    <p class="sub" id="bkMsg"></p>
+  </div>
+  <div class="card">
+    <p class="lbl">Загрузить копию</p>
+    <p class="sub" style="font-size:15px">Выберите файл копии. Текущие записи будут заменены.</p>
+    <input type="file" id="bkFile" accept=".json,application/json" style="font:inherit;max-width:100%">
+    <p class="sub" id="bkInfo"></p>
+    <button class="btn" id="bkGo" style="display:none">Заменить данные</button>
+  </div>
+</section>
+
+<section id="more">
+  <h1>Скоро</h1>
+  <div class="card">
+    
+    
+    
+    
+    
+    
+  </div>
+</section>
+</main>
+
+
+
+<script>
+var S = load();
+function load(){
+  var d = {goal:2250, water:{}, weight:{}, sleep:{}, steps:{}, sg:10000, meas:{}, work:{}, wg:3, food:{items:[], log:{}, burn:{}, norm:{k:2000, p:100, f:70, c:250}}};
+  try { var r = localStorage.getItem('health_v1'); if (r) { var p = JSON.parse(r); d.goal = p.goal || d.goal; d.water = p.water || {}; d.weight = p.weight || {}; d.food = p.food || d.food; d.sleep = p.sleep || {}; d.steps = p.steps || {}; d.sg = p.sg || d.sg; d.meas = p.meas || {}; d.work = p.work || {}; d.wg = p.wg || d.wg; } } catch(e) {}
+  return d;
+}
+function save(){ try { localStorage.setItem('health_v1', JSON.stringify(S)); } catch(e) {} }
+function pad(n){ return n < 10 ? '0' + n : '' + n; }
+function key(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
+function $(id){ return document.getElementById(id); }
+
+/* вкладки */
+document.querySelectorAll('nav button').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('nav button').forEach(function(x){ x.classList.remove('on'); });
+    document.querySelectorAll('section').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); $(b.dataset.t).classList.add('on'); window.scrollTo(0,0); if (b.dataset.t === 'rep') renderRep();
+  };
+});
+
+/* вода */
+function renderWater(){
+  var list = S.water[key()] || [], total = 0;
+  list.forEach(function(e){ total += e.ml; });
+  var pct = Math.min(100, Math.round(total / S.goal * 100));
+  var h = 180 * pct / 100;
+  $('fill').setAttribute('y', 230 - h); $('fill').setAttribute('height', h);
+  $('pct').textContent = pct + '%';
+  $('total').innerHTML = total + '<small>мл</small>';
+  $('goalTxt').textContent = S.goal;
+  $('s1').textContent = Math.max(0, S.goal - total) + ' мл'; $('s2').textContent = list.length; $('s3').textContent = list.length ? list[list.length-1].t : '—';
+  $('goal').value = S.goal;
+  var html = '';
+  list.slice().reverse().forEach(function(e, i){
+    var idx = list.length - 1 - i;
+    html += '<div class="log"><span>' + e.t + '</span><span>+' + e.ml + ' мл</span><button class="x" data-i="' + idx + '" aria-label="Удалить">×</button></div>';
+  });
+  $('wlog').innerHTML = html || '<p class="empty">Пока ничего. Выберите количество и нажмите «Сохранить».</p>';
+  document.querySelectorAll('#wlog .x').forEach(function(b){
+    b.onclick = function(){ S.water[key()].splice(+b.dataset.i, 1); save(); renderWater(); };
+  });
+}
+$('slider').oninput = function(){ $('amt').innerHTML = this.value + '<small>мл</small>'; };
+$('addWater').onclick = function(){
+  var k = key(), n = new Date();
+  (S.water[k] = S.water[k] || []).push({t: pad(n.getHours()) + ':' + pad(n.getMinutes()), ml: +$('slider').value});
+  save(); renderWater();
+};
+$('goal').onchange = function(){
+  var v = Math.round(+this.value);
+  if (v >= 500 && v <= 6000) { S.goal = v; save(); }
+  renderWater();
+};
+
+/* вес */
+function renderWeight(){
+  var keys = Object.keys(S.weight).sort();
+  var today = key();
+  if (S.weight[today] != null) $('wIn').value = S.weight[today];
+  if (!keys.length) {
+    $('wNow').innerHTML = '—<small>кг</small>';
+    $('wDiff').textContent = 'Запишите первое взвешивание';
+  } else {
+    var last = S.weight[keys[keys.length-1]];
+    $('wNow').innerHTML = last.toFixed(1) + '<small>кг</small>';
+    var from = new Date(); from.setDate(from.getDate() - 29);
+    var fk = key(from), win = keys.filter(function(k){ return k >= fk; });
+    if (win.length > 1) {
+      var d = last - S.weight[win[0]];
+      $('wDiff').textContent = (d > 0 ? '+' : '') + d.toFixed(1) + ' кг за 30 дней';
+    } else $('wDiff').textContent = 'Для динамики нужно ещё одно взвешивание';
+  }
+  drawChart(); 
+  var html = '';
+  keys.slice().reverse().slice(0, 10).forEach(function(k){
+    var p = k.split('-');
+    html += '<div class="log"><span>' + p[2] + '.' + p[1] + '.' + p[0] + '</span><span>' + S.weight[k].toFixed(1) + ' кг</span><button class="x" data-k="' + k + '" aria-label="Удалить">×</button></div>';
+  });
+  $('wlist').innerHTML = html || '<p class="empty">Записей пока нет.</p>';
+  document.querySelectorAll('#wlist .x').forEach(function(b){
+    b.onclick = function(){ delete S.weight[b.dataset.k]; save(); if (b.dataset.k === key()) $('wIn').value = ''; renderWeight(); };
+  });
+}
+function drawChart(){
+  var W = 340, H = 190, L = 40, R = 10, T = 14, B = 28, N = 30;
+  var days = [], i;
+  for (i = N - 1; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  var vals = days.map(function(d){ return S.weight[key(d)]; });
+  var have = vals.filter(function(v){ return v != null; });
+  $('s4').textContent = have.length ? Math.min.apply(null, have).toFixed(1) : '—'; $('s5').textContent = have.length ? Math.max.apply(null, have).toFixed(1) : '—'; $('s6').textContent = have.length;
+  if (!have.length) { $('chart').innerHTML = '<p class="empty">График появится после первой записи.</p>'; return; }
+  var mn = Math.min.apply(null, have), mx = Math.max.apply(null, have);
+  if (mx - mn < 1) { mn -= 0.5; mx += 0.5; } else { mn -= 0.3; mx += 0.3; }
+  var X = function(i){ return L + i * (W - L - R) / (N - 1); };
+  var Y = function(v){ return T + (mx - v) / (mx - mn) * (H - T - B); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="График веса за 30 дней">';
+  for (i = 0; i < N; i++) s += '<line x1="' + X(i) + '" y1="' + T + '" x2="' + X(i) + '" y2="' + (H-B) + '" stroke="var(--line)" stroke-width="1"/>';
+  var pts = [];
+  vals.forEach(function(v, i){ if (v != null) pts.push([X(i), Y(v)]); });
+  if (pts.length > 1) s += '<polyline fill="none" stroke="var(--ink)" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+  pts.forEach(function(p, j){ s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5" fill="' + (j === pts.length - 1 ? 'var(--acc)' : 'var(--card)') + '" stroke="var(--ink)" stroke-width="1.5"/>'; });
+  s += '<text x="0" y="' + (T + 4) + '" font-size="12" fill="var(--mute)">' + mx.toFixed(1) + '</text>';
+  s += '<text x="0" y="' + (H - B) + '" font-size="12" fill="var(--mute)">' + mn.toFixed(1) + '</text>';
+  s += '<text x="' + L + '" y="' + (H - 6) + '" font-size="12" fill="var(--mute)">' + pad(days[0].getDate()) + '.' + pad(days[0].getMonth()+1) + '</text>';
+  s += '<text x="' + (W - R) + '" y="' + (H - 6) + '" font-size="12" text-anchor="end" fill="var(--mute)">сегодня</text></svg>';
+  $('chart').innerHTML = s;
+}
+$('saveW').onclick = function(){
+  var v = parseFloat(String($('wIn').value).replace(',', '.'));
+  if (!(v >= 20 && v <= 400)) { $('wIn').focus(); return; }
+  S.weight[key()] = Math.round(v * 10) / 10; save(); renderWeight();
+};
+
+/* еда */
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function num(id){ var v = parseFloat(String($(id).value).replace(',', '.')); return isNaN(v) ? 0 : v; }
+function r1(x){ return Math.round(x * 10) / 10; }
+function renderFood(){
+  var F = S.food, k = key(), log = F.log[k] || [], bn = F.burn[k] || [], t = {k:0,p:0,f:0,c:0}, b = 0, h = '', N = F.norm;
+  log.forEach(function(e){ t.k += e.k; t.p += e.p; t.f += e.f; t.c += e.c; });
+  bn.forEach(function(e){ b += e.k; }); (S.work[k] || []).forEach(function(e){ b += e.k || 0; });
+  $('fK').innerHTML = Math.round(t.k) + '<small>из ' + N.k + ' ккал</small>';
+  $('fE').textContent = Math.round(t.k); $('fB').textContent = Math.round(b); $('fL').textContent = Math.round(N.k + b - t.k);
+  [['Белки','p'],['Жиры','f'],['Углеводы','c']].forEach(function(m){
+    var v = t[m[1]], g = N[m[1]], w = g ? Math.min(100, v / g * 100) : 0;
+    h += '<div style="margin-bottom:14px"><div class="row"><span>' + m[0] + '</span><span class="lbl" style="margin:0">' + r1(v) + ' / ' + g + ' г</span></div><div class="bar"><i style="width:' + w + '%"></i></div></div>';
+  });
+  $('macros').innerHTML = h;
+  var cur = $('fSel').value;
+  $('fSel').innerHTML = F.items.length ? F.items.map(function(it, i){ return '<option value="' + i + '">' + esc(it.n) + (it.t === 'g' ? ' (на 100 г)' : ' (порция)') + '</option>'; }).join('') : '<option value="">Сначала сохраните продукт ниже</option>';
+  if (cur !== '' && F.items[cur]) $('fSel').value = cur;
+  fUnit();
+  $('flog').innerHTML = log.map(function(e, i){ return '<div class="log"><span>' + esc(e.n) + '<br><span class="sub">' + e.a + (e.t === 'g' ? ' г' : ' порц.') + '</span></span><span>' + Math.round(e.k) + ' ккал</span><button class="x" data-d="l' + i + '" aria-label="Удалить">×</button></div>'; }).join('') || '<p class="empty">Сегодня пока пусто.</p>';
+  $('blog').innerHTML = bn.map(function(e, i){ return '<div class="log"><span>' + esc(e.n) + '</span><span>' + Math.round(e.k) + ' ккал</span><button class="x" data-d="b' + i + '" aria-label="Удалить">×</button></div>'; }).join('');
+  $('plist').innerHTML = F.items.map(function(it, i){ return '<div class="log"><span>' + esc(it.n) + '<br><span class="sub">' + (it.t === 'g' ? 'на 100 г' : 'на порцию') + ': ' + it.k + ' ккал · Б ' + it.p + ' · Ж ' + it.f + ' · У ' + it.c + '</span></span><button class="x" data-d="p' + i + '" aria-label="Удалить">×</button></div>'; }).join('');
+  document.querySelectorAll('#flog .x,#blog .x,#plist .x').forEach(function(x){
+    x.onclick = function(){
+      var c = x.dataset.d.charAt(0), i = +x.dataset.d.slice(1);
+      if (c === 'l') F.log[k].splice(i, 1); else if (c === 'b') F.burn[k].splice(i, 1); else F.items.splice(i, 1);
+      save(); renderFood();
+    };
+  });
+}
+function fUnit(){ var it = S.food.items[$('fSel').value]; $('fAmt').placeholder = it && it.t === 'p' ? 'Сколько порций' : 'Граммы'; }
+$('fSel').onchange = fUnit;
+$('fAdd').onclick = function(){
+  var it = S.food.items[$('fSel').value], a = num('fAmt');
+  if (!it) return;
+  if (!(a > 0)) { $('fAmt').focus(); return; }
+  var m = it.t === 'g' ? a / 100 : a, k = key();
+  (S.food.log[k] = S.food.log[k] || []).push({n: it.n, a: a, t: it.t, k: r1(it.k * m), p: r1(it.p * m), f: r1(it.f * m), c: r1(it.c * m)});
+  $('fAmt').value = ''; save(); renderFood();
+};
+$('bAdd').onclick = function(){
+  var v = num('bK'), k = key();
+  if (!(v > 0)) { $('bK').focus(); return; }
+  (S.food.burn[k] = S.food.burn[k] || []).push({n: $('bN').value.trim() || 'Активность', k: v});
+  $('bN').value = ''; $('bK').value = ''; save(); renderFood();
+};
+$('pAdd').onclick = function(){
+  var n = $('pN').value.trim();
+  if (!n) { $('pN').focus(); return; }
+  S.food.items.push({n: n, t: $('pT').value, k: num('pK'), p: num('pP'), f: num('pF'), c: num('pC')});
+  ['pN','pK','pP','pF','pC'].forEach(function(id){ $(id).value = ''; }); save(); renderFood();
+};
+$('nSave').onclick = function(){
+  var k = Math.round(num('nK'));
+  if (!(k > 0)) { $('nK').focus(); return; }
+  S.food.norm = {k: k, p: Math.round(num('nP')), f: Math.round(num('nF')), c: Math.round(num('nC'))};
+  save(); renderFood();
+};
+$('nCalc').onclick = function(){
+  var w = num('cW'), h = num('cH'), a = num('cA');
+  if (!(w > 0 && h > 0 && a > 0)) { $('cMsg').textContent = 'Заполните возраст, рост и вес.'; return; }
+  var bmr = 10 * w + 6.25 * h - 5 * a + ($('cS').value === 'm' ? 5 : -161);
+  var k = Math.max(1200, Math.round(bmr * parseFloat($('cAct').value) * parseFloat($('cG').value) / 10) * 10);
+  var p = Math.round(w * 1.8), f = Math.round(w * 0.9), c = Math.max(0, Math.round((k - p * 4 - f * 9) / 4));
+  $('nK').value = k; $('nP').value = p; $('nF').value = f; $('nC').value = c;
+  $('cMsg').textContent = 'Подставил в поля выше. Нажмите «Сохранить норму». Это ориентир, а не медицинская рекомендация.';
+};
+(function(){
+  var N = S.food.norm; $('nK').value = N.k; $('nP').value = N.p; $('nF').value = N.f; $('nC').value = N.c;
+  var wk = Object.keys(S.weight).sort(); if (wk.length) $('cW').value = S.weight[wk[wk.length - 1]];
+})();
+
+/* доп. методы */
+function dm(k){ var p = k.split('-'); return p[2] + '.' + p[1]; }
+function fm(m){ return Math.floor(m / 60) + ' ч ' + Math.round(m % 60) + ' мин'; }
+function last7(map){ var s = 0, n = 0, i; for (i = 0; i < 7; i++){ var d = new Date(); d.setDate(d.getDate() - i); var v = map[key(d)]; if (v != null){ s += v; n++; } } return n ? s / n : null; }
+function chart30(id, map, dec, zero){
+  var W = 340, H = 190, L = 40, R = 10, T = 14, B = 28, N = 30, days = [], i;
+  for (i = N - 1; i >= 0; i--){ var d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+  var vals = days.map(function(d){ return map[key(d)]; }), have = vals.filter(function(v){ return v != null; });
+  if (!have.length){ $(id).innerHTML = '<p class="empty">График появится после первой записи.</p>'; return; }
+  var mn = Math.min.apply(null, have), mx = Math.max.apply(null, have);
+  if (zero){ mn = 0; mx = mx * 1.1 || 1; } else if (mx - mn < 1){ mn -= 0.5; mx += 0.5; } else { var pd = (mx - mn) * 0.1; mn -= pd; mx += pd; }
+  var X = function(i){ return L + i * (W - L - R) / (N - 1); }, Y = function(v){ return T + (mx - v) / (mx - mn) * (H - T - B); };
+  var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="График за 30 дней">', pts = [];
+  for (i = 0; i < N; i++) s += '<line x1="' + X(i) + '" y1="' + T + '" x2="' + X(i) + '" y2="' + (H - B) + '" stroke-width="1"/>';
+  vals.forEach(function(v, i){ if (v != null) pts.push([X(i), Y(v)]); });
+  if (pts.length > 1) s += '<polyline fill="none" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+  pts.forEach(function(p){ s += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="5"/>'; });
+  s += '<text x="0" y="' + (T + 4) + '" font-size="12">' + mx.toFixed(dec) + '</text><text x="0" y="' + (H - B) + '" font-size="12">' + mn.toFixed(dec) + '</text>';
+  s += '<text x="' + L + '" y="' + (H - 6) + '" font-size="12">' + pad(days[0].getDate()) + '.' + pad(days[0].getMonth() + 1) + '</text><text x="' + (W - R) + '" y="' + (H - 6) + '" font-size="12" text-anchor="end">сегодня</text></svg>';
+  $(id).innerHTML = s;
+}
+/* сон */
+function renderSleep(){
+  var ks = Object.keys(S.sleep).sort(), hrs = {}, h = '';
+  ks.forEach(function(k){ hrs[k] = S.sleep[k] / 60; });
+  if (ks.length){
+    var l = ks[ks.length - 1]; $('slNow').textContent = fm(S.sleep[l]); $('slDate').textContent = dm(l);
+    var a = last7(S.sleep); $('sl1').textContent = a == null ? '—' : fm(a);
+    $('sl2').textContent = fm(Math.min.apply(null, ks.map(function(k){ return S.sleep[k]; })));
+  } else { $('slNow').textContent = '—'; $('slDate').textContent = 'Запишите первую ночь'; $('sl1').textContent = '—'; $('sl2').textContent = '—'; }
+  $('sl3').textContent = ks.length;
+  var t = S.sleep[key()]; if (t != null){ $('slH').value = Math.floor(t / 60); $('slM').value = t % 60; }
+  chart30('slChart', hrs, 1, false);
+  ks.slice().reverse().slice(0, 10).forEach(function(k){ h += '<div class="log"><span>' + dm(k) + '</span><span>' + fm(S.sleep[k]) + '</span><button class="x" data-k="' + k + '" aria-label="Удалить">×</button></div>'; });
+  $('slList').innerHTML = h || '<p class="empty">Записей пока нет.</p>';
+  document.querySelectorAll('#slList .x').forEach(function(b){ b.onclick = function(){ delete S.sleep[b.dataset.k]; save(); renderSleep(); }; });
+}
+$('slSave').onclick = function(){
+  var m = Math.round(num('slH')) * 60 + Math.round(num('slM'));
+  if (!(m > 0 && m <= 1440)){ $('slH').focus(); return; }
+  S.sleep[key()] = m; save(); renderSleep();
+};
+/* шаги */
+function renderSteps(){
+  var t = S.steps[key()] || 0, ks = Object.keys(S.steps);
+  $('stNow').innerHTML = t + '<small>из ' + S.sg + '</small>';
+  $('stBar').style.width = Math.min(100, t / S.sg * 100) + '%'; $('stG').value = S.sg;
+  if (t) $('stIn').value = t;
+  var a = last7(S.steps); $('st1').textContent = a == null ? '—' : Math.round(a);
+  $('st2').textContent = ks.length ? Math.max.apply(null, ks.map(function(k){ return S.steps[k]; })) : '—'; $('st3').textContent = ks.length;
+  chart30('stChart', S.steps, 0, true);
+}
+$('stSave').onclick = function(){
+  var v = Math.round(num('stIn'));
+  if (!(v > 0 && v < 200000)){ $('stIn').focus(); return; }
+  S.steps[key()] = v; save(); renderSteps();
+};
+$('stG').onchange = function(){ var v = Math.round(+this.value); if (v >= 1000 && v <= 100000){ S.sg = v; save(); } renderSteps(); };
+/* замеры */
+var MP = [['chest','Грудь'],['waist','Талия'],['hips','Бёдра'],['arm','Бицепс'],['leg','Бедро']];
+$('mForm').innerHTML = MP.map(function(p){ return '<div><p class="lbl">' + p[1] + '</p><input type="number" id="m_' + p[0] + '" inputmode="decimal" step="0.1"></div>'; }).join('');
+function renderMeas(){
+  var ks = Object.keys(S.meas).sort(), h = '', dyn = '';
+  var ref = S.meas[key()] || (ks.length ? S.meas[ks[ks.length - 1]] : {});
+  MP.forEach(function(p){ $('m_' + p[0]).value = ref[p[0]] != null ? ref[p[0]] : ''; });
+  MP.forEach(function(p){
+    var f = ks.filter(function(k){ return S.meas[k][p[0]] != null; });
+    if (!f.length) return;
+    var a = S.meas[f[0]][p[0]], b = S.meas[f[f.length - 1]][p[0]], d = r1(b - a);
+    dyn += '<div class="log" style="border-top:0"><span>' + p[1] + '</span><span>' + b + ' см' + (f.length > 1 ? ' <span class="sub">(' + (d > 0 ? '+' : '') + d + ' с ' + dm(f[0]) + ')</span>' : '') + '</span></div>';
+  });
+  $('mDyn').innerHTML = dyn || '<p class="empty">Сохраните первые замеры.</p>';
+  ks.slice().reverse().slice(0, 10).forEach(function(k){
+    var e = S.meas[k];
+    h += '<div class="log"><span>' + dm(k) + '<br><span class="sub">' + MP.filter(function(p){ return e[p[0]] != null; }).map(function(p){ return p[1] + ' ' + e[p[0]]; }).join(' · ') + '</span></span><button class="x" data-k="' + k + '" aria-label="Удалить">×</button></div>';
+  });
+  $('mList').innerHTML = h || '<p class="empty">Записей пока нет.</p>';
+  document.querySelectorAll('#mList .x').forEach(function(b){ b.onclick = function(){ delete S.meas[b.dataset.k]; save(); renderMeas(); }; });
+}
+$('mSave').onclick = function(){
+  var e = {}, any = false;
+  MP.forEach(function(p){ var v = num('m_' + p[0]); if (v > 0 && v < 400){ e[p[0]] = r1(v); any = true; } });
+  if (!any) return;
+  S.meas[key()] = e; save(); renderMeas();
+};
+
+/* тренировки */
+function renderWork(){
+  var ks = Object.keys(S.work).sort().reverse(), h = '', c = 0, wn = 0, wm = 0, wc = 0, i;
+  for (i = 0; i < 7; i++){ var d = new Date(); d.setDate(d.getDate() - i); (S.work[key(d)] || []).forEach(function(e){ wn++; wm += e.m; wc += e.k || 0; }); }
+  $('wkN').innerHTML = wn + '<small>из ' + S.wg + '</small>'; $('wkBar').style.width = Math.min(100, wn / S.wg * 100) + '%';
+  $('wk1').textContent = wm; $('wk2').textContent = Math.round(wc); $('wk3').textContent = (S.work[key()] || []).length; $('wkG').value = S.wg;
+  ks.forEach(function(k){ var l = S.work[k], j; for (j = l.length - 1; j >= 0 && c < 15; j--, c++){ var e = l[j];
+    h += '<div class="log"><span>' + dm(k) + ' · ' + esc(e.t) + '<br><span class="sub">' + e.m + ' мин' + (e.k ? ' · ' + e.k + ' ккал' : '') + (e.n ? ' · ' + esc(e.n) : '') + '</span></span><button class="x" data-k="' + k + '" data-j="' + j + '" aria-label="Удалить">×</button></div>'; } });
+  $('wkList').innerHTML = h || '<p class="empty">Записей пока нет.</p>';
+  document.querySelectorAll('#wkList .x').forEach(function(b){ b.onclick = function(){
+    var l = S.work[b.dataset.k]; l.splice(+b.dataset.j, 1); if (!l.length) delete S.work[b.dataset.k];
+    save(); renderWork(); renderFood(); }; });
+}
+$('wAdd').onclick = function(){
+  var m = Math.round(num('wM')), k = key();
+  if (!(m > 0)){ $('wM').focus(); return; }
+  (S.work[k] = S.work[k] || []).push({t: $('wT').value, m: m, k: Math.round(num('wK')), n: $('wNote').value.trim()});
+  ['wM','wK','wNote'].forEach(function(id){ $(id).value = ''; }); save(); renderWork(); renderFood();
+};
+$('wkG').onchange = function(){ var v = Math.round(+this.value); if (v >= 1 && v <= 21){ S.wg = v; save(); } renderWork(); };
+/* недельный отчёт */
+function wk(off, get){ var s = 0, n = 0, i; for (i = off; i < off + 7; i++){ var d = new Date(); d.setDate(d.getDate() - i); var v = get(key(d)); if (v != null){ s += v; n++; } } return {avg: n ? s / n : null, n: n, sum: s}; }
+function sm(l, f){ return l && l.length ? l.reduce(function(a, e){ return a + f(e); }, 0) : null; }
+function dl(cur, prev, fmt, tail){ if (cur == null || prev == null) return ''; var d = cur - prev; return ' · ' + (d > 0 ? '+' : d < 0 ? '−' : '') + fmt(Math.abs(d)) + ' ' + tail; }
+function bar(v, g){ return g ? '<div class="bar"><i style="width:' + Math.min(100, v / g * 100) + '%"></i></div>' : ''; }
+function rrow(name, v, sub, b){ return '<div style="margin-bottom:16px"><div class="row"><span>' + name + '</span><span>' + v + '</span></div><div class="sub">' + sub + '</div>' + (b || '') + '</div>'; }
+function renderRep(){
+  var gw = function(k){ return sm(S.water[k], function(e){ return e.ml; }); }, gk = function(k){ return sm(S.food.log[k], function(e){ return e.k; }); }, gp = function(k){ return sm(S.food.log[k], function(e){ return e.p; }); };
+  var gc = function(k){ return (S.work[k] || []).length; }, gm = function(k){ return sm(S.work[k], function(e){ return e.m; }) || 0; };
+  var f0 = Math.round, ml = function(x){ return Math.round(x) + ' мл'; }, kc = function(x){ return Math.round(x) + ' ккал'; }, gr = function(x){ return r1(x) + ' г'; }, sp = function(x){ return '' + Math.round(x); };
+  var d0 = new Date(); d0.setDate(d0.getDate() - 6); $('repR').textContent = dm(key(d0)) + ' – ' + dm(key()) + '. Среднее за день с записями; в скобках разница с прошлой неделей.';
+  function avgRow(name, g, fmt, goal, tail){ var c = wk(0, g), p = wk(7, g); return rrow(name, c.avg == null ? '—' : fmt(c.avg), c.n + ' из 7 дней' + dl(c.avg, p.avg, fmt, 'к прошлой'), c.avg == null ? '' : bar(c.avg, goal)); }
+  $('repA').innerHTML = avgRow('Вода', gw, ml, S.goal) + avgRow('Калории', gk, kc, S.food.norm.k) + avgRow('Белки', gp, gr, S.food.norm.p);
+  var wv = [], i; for (i = 6; i >= 0; i--){ var d = new Date(); d.setDate(d.getDate() - i); if (S.weight[key(d)] != null) wv.push(S.weight[key(d)]); }
+  var wr = wv.length > 1 ? rrow('Вес', (wv[wv.length - 1] - wv[0] > 0 ? '+' : '') + r1(wv[wv.length - 1] - wv[0]) + ' кг', wv.length + ' записей, сейчас ' + wv[wv.length - 1].toFixed(1) + ' кг') : rrow('Вес', '—', 'нужно минимум 2 записи за неделю');
+  var tc = wk(0, gc).sum, pc = wk(7, gc).sum, tm = wk(0, gm).sum, pm = wk(7, gm).sum;
+  $('repB').innerHTML = avgRow('Шаги', function(k){ return S.steps[k]; }, sp, S.sg) + avgRow('Сон', function(k){ return S.sleep[k]; }, fm, 0) + wr +
+    rrow('Тренировки', tc + ' из ' + S.wg, 'Всего ' + tm + ' мин' + dl(tc, pc, sp, 'к прошлой'), bar(tc, S.wg));
+}
+
+/* копия данных */
+$('bkSave').onclick = async function(){
+  var m = $('bkMsg');
+  try {
+    var dl = (typeof claude !== 'undefined' && claude.use) ? await claude.use('downloads') : null;
+    if (!dl){
+      var fn = 'zdorovye-' + key() + '.json', txt = JSON.stringify(S), file = new File([txt], fn, {type: 'application/json'});
+      if (navigator.canShare && navigator.canShare({files: [file]})){ await navigator.share({files: [file]}); m.textContent = 'Выберите «Сохранить в Файлы».'; return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'application/json'})); a.download = fn; document.body.appendChild(a); a.click(); a.remove();
+      m.textContent = 'Копия скачана. Найдите её в «Загрузках» в приложении «Файлы».'; return;
+    }
+    var r = await dl.save({filename: 'zdorovye-' + key() + '.json', data: JSON.stringify(S)});
+    m.textContent = r.status === 'saved' ? 'Копия сохранена.' : 'Готово.';
+  } catch (e){ m.textContent = e && (e.code === 'declined' || e.name === 'AbortError') ? 'Сохранение отменено.' : 'Не удалось сохранить копию.'; }
+};
+var pend = null;
+$('bkFile').onchange = function(){
+  var f = this.files[0]; pend = null; $('bkGo').style.display = 'none'; $('bkInfo').textContent = '';
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    try {
+      var p = JSON.parse(r.result);
+      if (!p || typeof p !== 'object' || !p.food || !p.water) throw 0;
+      pend = p;
+      var n = Object.keys(p.water || {}).length + Object.keys(p.weight || {}).length + Object.keys(p.sleep || {}).length + Object.keys(p.steps || {}).length;
+      $('bkInfo').textContent = 'Копия прочитана. Записей по дням: ' + n + '. Текущие данные будут заменены.'; $('bkGo').style.display = 'block';
+    } catch (e){ $('bkInfo').textContent = 'Это не файл копии из этого приложения.'; }
+  };
+  r.readAsText(f);
+};
+$('bkGo').onclick = function(){
+  if (!pend) return;
+  var p = pend, d = load();
+  ['water','weight','sleep','steps','meas','work'].forEach(function(k){ d[k] = p[k] && typeof p[k] === 'object' ? p[k] : {}; });
+  ['goal','sg','wg'].forEach(function(k){ if (typeof p[k] === 'number') d[k] = p[k]; });
+  if (p.food && p.food.items && p.food.log && p.food.burn && p.food.norm) d.food = p.food;
+  S = d; save(); pend = null; $('bkGo').style.display = 'none'; $('bkFile').value = '';
+  var N = S.food.norm; $('nK').value = N.k; $('nP').value = N.p; $('nF').value = N.f; $('nC').value = N.c;
+  renderWater(); renderWeight(); renderFood(); renderSleep(); renderSteps(); renderMeas(); renderWork(); renderRep();
+  $('bkInfo').textContent = 'Данные восстановлены.';
+};
+
+renderWater(); renderWeight(); renderFood(); renderSleep(); renderSteps(); renderMeas(); renderWork(); renderRep();
+</script>
+</body>
+</html>
